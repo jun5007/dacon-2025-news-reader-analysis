@@ -4,7 +4,7 @@
 
 Exploratory reader and article performance analysis for an ideas competition.
 
-[DACON 대회](https://dacon.io/competitions/official/236606/overview/) · [공식 리더보드](https://dacon.io/competitions/official/236606/leaderboard) · [DACON 프로필 (리하르)](https://dacon.io/myprofile/538894/competition) · [포트폴리오](https://jun5007.github.io/ko/) · [GitHub 프로필](https://github.com/jun5007)
+[DACON 대회](https://dacon.io/competitions/official/236606/overview/) · [데이터](https://dacon.io/competitions/official/236606/data) · [평가 기준](https://dacon.io/competitions/official/236606/overview/evaluation) · [공식 리더보드](https://dacon.io/competitions/official/236606/leaderboard) · [DACON 프로필 (리하르)](https://dacon.io/myprofile/538894/competition) · [포트폴리오](https://jun5007.github.io/ko/) · [GitHub 프로필](https://github.com/jun5007)
 
 ## 30초 요약 / At a glance
 
@@ -14,6 +14,7 @@ Exploratory reader and article performance analysis for an ideas competition.
 | Public | 해당 없음 |
 | 최종 점수 | 1.7점 · 투표 7표 |
 | 제출 기록 | 아이디어 평가(횟수 미집계) |
+| 평가 기준 | 1차 유저 투표, 2차 심사위원 평가 ([공식 설명](https://dacon.io/competitions/official/236606/overview/evaluation)) |
 | 대회 기간 | 2025.09.22 ~ 2025.10.31 |
 | 공개 범위 | Notebook 아카이브 |
 
