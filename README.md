@@ -1,6 +1,6 @@
 # 2025 Newspaper & Broadcasting Reader Analysis
 
-**신문과 방송 독자 데이터 분석 아이디어 경진대회** · 개인 참가 · Notebook 아카이브
+**2025 신문과 방송 독자 데이터 분석 아이디어 경진대회** · 개인 참가 · Notebook 아카이브
 
 Exploratory reader and article performance analysis for an ideas competition.
 
@@ -14,6 +14,7 @@ Exploratory reader and article performance analysis for an ideas competition.
 | Public | 해당 없음 |
 | 최종 점수 | 1.7점 · 투표 7표 |
 | 제출 기록 | 아이디어 평가(횟수 미집계) |
+| 대회 기간 | 2025.09.22 ~ 2025.10.31 |
 | 공개 범위 | Notebook 아카이브 |
 
 순위·제출 기록은 2026-12-25 공식 DACON 계정에서 확인했습니다. Public 점수와 최종 순위를 구분합니다.
