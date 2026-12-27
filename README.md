@@ -99,3 +99,7 @@ Individual entry. Codex, an AI coding tool, was used during development. Claude 
 - 초기 의존성 목록(버전 미고정): [requirements.txt](requirements.txt)
 - `python scripts/verify_portfolio.py` — Python 구문, Notebook 구조/저장 출력, README 상대 링크, 일부 데이터 및 자격 증명 패턴 검토.
 - GitHub Actions에서 같은 검사를 실행하도록 구성합니다. 실제 학습·추론, 의존성 설치 호환성, 점수 재현, 전체 보안 감사와는 구분합니다.
+
+### 추가 데이터 검증 / Additional data integrity checks
+
+기사-월 중복(날짜 표기 차이 포함), 기사 정보 누락, 비정상 조회수를 검증 단계에서 차단합니다. `python -m unittest discover -s tests -v`는 합성 자료만 사용하며 대회 원본 자료나 성과를 다시 측정하지 않습니다.

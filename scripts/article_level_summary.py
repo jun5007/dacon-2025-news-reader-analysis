@@ -21,7 +21,22 @@ def months_since_publish(period, published):
 
 
 def summarize(metrics, contents):
-    table = metrics.merge(contents[["article_id", "category", "date"]], on="article_id", validate="m:1")
+    metrics = metrics.copy()
+    contents = contents.copy()
+    metrics["period"] = pd.to_datetime(metrics["period"], errors="raise", format="mixed").dt.to_period("M").dt.to_timestamp()
+    if metrics[["article_id", "period", "views_total"]].isna().any().any():
+        raise ValueError("Missing article-month key or view count")
+    if metrics.duplicated(["article_id", "period"]).any():
+        raise ValueError("Duplicate article-month rows")
+    metrics["views_total"] = pd.to_numeric(metrics["views_total"], errors="raise")
+    if not metrics["views_total"].map(lambda v: 0 <= v < float("inf")).all():
+        raise ValueError("Invalid view count")
+    if contents[["article_id", "category", "date"]].isna().any().any():
+        raise ValueError("Missing article metadata")
+    table = metrics.merge(contents[["article_id", "category", "date"]], on="article_id", how="left", validate="m:1", indicator=True)
+    if table.empty or not table["_merge"].eq("both").all():
+        raise ValueError("No metrics or unmatched article metadata")
+    table = table.drop(columns="_merge")
     table["month"] = months_since_publish(table["period"], table["date"])
     first_period = pd.to_datetime(table["period"]).min()
     category = table.groupby("category")["views_total"].agg(["mean", "median"])
