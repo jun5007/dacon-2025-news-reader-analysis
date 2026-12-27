@@ -37,6 +37,26 @@ flowchart LR
 - `reader_analysis`는 발행 후 지난 달에 따른 조회수 감소도 살펴봅니다. 전체 자료로 학습해 변수 중요도만 보므로 예측 성능을 뜻하지 않습니다.
 - `independent_analysis`는 K-Means, `exploratory_attempt`는 GMM을 쓰고 학습·시험 자료를 8:2로 나눕니다.
 
+## 대회 후 다시 확인한 결과 / Post-competition recheck
+
+2026-12-27에 보관한 공식 자료로 `reader_analysis`의 계산을 점검했고, 해석을 바꿔야 하는 오류 두 가지를 찾았습니다. Notebook은 대회 당시 기록이라 고치지 않고 [`scripts/article_level_summary.py`](scripts/article_level_summary.py)로 다시 계산했습니다.
+
+| 문제 | 영향 | 고친 방법 |
+|---|---|---|
+| 유입경로·연령대 표를 한꺼번에 결합 | 기사-월 45,344행이 약 510만 행으로 늘어 유입경로가 많은 기사일수록 평균에 크게 반영됨. `미디어 人사이드`의 월평균 조회수가 21.8이 아니라 139.1로 계산됨 | 결합 전 기사-월 1행으로 평균 |
+| 자료가 시작된 2023년 7월을 모든 기사의 발행월로 사용 | 2020년 기사도 2023년 7월에 발행된 것으로 처리돼 3개월 뒤 조회수가 늘어난 것처럼 보임 | `contents.xlsx`의 실제 발행일 사용 |
+
+발행 첫 달부터 12개월 뒤까지 모두 관측된 기사 290개의 월평균 조회수입니다.
+
+| 발행 후 | 0개월 | 1개월 | 3개월 | 6개월 | 12개월 |
+|---|---:|---:|---:|---:|---:|
+| 월평균 조회수 | 176.4 | 70.1 | 36.9 | 25.0 | 14.5 |
+| 첫 달 대비 | – | −60% | −79% | −86% | −92% |
+
+조회는 발행 첫 달에 몰리고 한 달 만에 절반 넘게 줄어듭니다. 카테고리 평균에는 발행 시기 차이가 섞여 있어 카테고리의 인기 순위로 해석하지 않습니다.
+
+The archived notebook inflated 45,344 article-months to about 5.1 million rows through many-to-many joins and used the start of the data window as every article's publication month. Recomputed with actual publication dates, average views fall 60% after one month and 79% after three.
+
 ## 데이터 / Data
 
 | 파일 | 내용 |
@@ -53,6 +73,7 @@ flowchart LR
 - [독자 분석 Notebook](notebooks/reader_analysis.ipynb)
 - [독립 분석 Notebook](notebooks/independent_analysis.ipynb)
 - [탐색 실험 Notebook](notebooks/exploratory_attempt.ipynb)
+- [기사 단위 재계산](scripts/article_level_summary.py) — `--self-test`는 자료 없이 실행 가능
 
 ## 실행 안내 / Setup
 
@@ -60,7 +81,7 @@ flowchart LR
 
 ## 검증과 한계 / Verification & limitations
 
-Notebook 3개에 저장 출력 없음; 원본 데이터 미포함, 전체 실행 및 평가 재현 미검증. 탐색 실험을 최종 결과로 간주하지 않습니다.
+재계산 스크립트의 함수는 공식 자료로 실행해 확인했습니다. Notebook 3개는 저장 출력이 없고 전체 실행은 확인하지 않았습니다. 탐색 실험을 최종 결과로 간주하지 않습니다.
 
 ## 기여와 AI 활용 / Contribution
 
