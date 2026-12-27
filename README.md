@@ -24,7 +24,29 @@ Exploratory reader and article performance analysis for an ideas competition.
 
 유입경로·인구통계·기사 성과 자료의 결합 및 시각화, 군집 분석을 탐색했습니다.
 
-공식 Excel → article_id/period 기준 결합 → 지표·특성 생성 → 요약 및 시각화/군집 후보 분석
+공개 Notebook 3개의 공통 흐름입니다. / Shared flow of the three notebooks:
+
+```mermaid
+flowchart LR
+  A["공식 Excel 5개"] --> B["기사 ID 기준 결합<br/>좋아요율·댓글률 등 생성"]
+  B --> C["카테고리·유입경로·<br/>연령대별 요약"]
+  B --> D["GMM 또는 K-Means 군집<br/>PCA로 시각화"]
+  B --> E["Random Forest<br/>좋아요 관련 변수 중요도"]
+```
+
+- `reader_analysis`는 발행 후 지난 달에 따른 조회수 감소도 살펴봅니다. 전체 자료로 학습해 변수 중요도만 보므로 예측 성능을 뜻하지 않습니다.
+- `independent_analysis`는 K-Means, `exploratory_attempt`는 GMM을 쓰고 학습·시험 자료를 8:2로 나눕니다.
+
+## 데이터 / Data
+
+| 파일 | 내용 |
+|---|---|
+| `contents.xlsx` | 기사 카테고리와 태그 |
+| `article_metrics_monthly.xlsx` | 기사별 월간 조회수, 좋아요, 댓글 |
+| `referrer.xlsx` | 유입경로별 비율 |
+| `demographics_part001.xlsx`, `demographics_part002.xlsx` | 연령대·성별 조회수 |
+
+출처는 [DACON 대회 데이터](https://dacon.io/competitions/official/236606/data)이며 저장소에는 포함하지 않습니다.
 
 ## 코드 및 문서 / Repository guide
 
@@ -39,6 +61,12 @@ Exploratory reader and article performance analysis for an ideas competition.
 ## 검증과 한계 / Verification & limitations
 
 Notebook 3개에 저장 출력 없음; 원본 데이터 미포함, 전체 실행 및 평가 재현 미검증. 탐색 실험을 최종 결과로 간주하지 않습니다.
+
+## 기여와 AI 활용 / Contribution
+
+개인 참가 프로젝트입니다. 대회 중 개발에 AI 코딩 도구 Codex를 사용했습니다. 대회가 끝난 뒤 저장소 문서 정리에는 Claude를 사용했습니다.
+
+Individual entry. Codex, an AI coding tool, was used during development. Claude was used for repository documentation after the competition.
 
 ## 공개 원칙 / Data & licensing
 
