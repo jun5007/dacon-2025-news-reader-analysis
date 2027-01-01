@@ -1,3 +1,5 @@
+**한국어 / Original** · [English overview](README_EN.md)
+
 # 2025 Newspaper & Broadcasting Reader Analysis
 
 **2025 신문과 방송 독자 데이터 분석 아이디어 경진대회** · 개인 참가 · Notebook 아카이브
